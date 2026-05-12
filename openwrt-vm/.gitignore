@@ -1,0 +1,10 @@
+# OpenWrt images (large binary files)
+images/*.img
+images/*.gz
+images/*.img.gz
+
+# VM runtime files
+.vm.pid
+
+# SSH known hosts
+.ssh/

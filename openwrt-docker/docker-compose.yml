@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  openwrt:
+    build:
+      context: ..
+      dockerfile: openwrt-docker/Dockerfile
+    container_name: openwrt-cpe
+    hostname: openwrt-tr069
+    restart: unless-stopped
+    networks:
+      - tr069-net
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - ACS_URL=http://host.docker.internal:7547/acs
+      - SERIAL_NUMBER=${SERIAL_NUMBER:-DOCKER-CPE-001}
+      - MANUFACTURER=${MANUFACTURER:-DockerCPE}
+      - INFORM_INTERVAL=${INFORM_INTERVAL:-30}
+
+networks:
+  tr069-net:
+    driver: bridge
